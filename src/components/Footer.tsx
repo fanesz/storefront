@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
               <span className="text-sm font-extrabold text-gray-900">{STORE_INFO.name}</span>
             </div>
             <p className="mt-2.5 text-xs leading-relaxed text-gray-600">{STORE_INFO.tagline}</p>
-            <div className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold text-[#047857]">
+            <div className="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold text-[#047857]">
               <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>Pembayaran Non-Tunai Resmi via Midtrans</span>
             </div>
@@ -100,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-gray-200 pt-4 text-[11px] text-gray-500 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-gray-200 pt-4 text-center text-[11px] text-gray-500 sm:flex-row sm:text-left">
           <span>
             &copy; {new Date().getFullYear()} {STORE_INFO.name}. Seluruh harga dalam Rupiah (IDR).
           </span>

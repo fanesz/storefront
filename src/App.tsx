@@ -12,7 +12,7 @@ import { CATEGORIES, FREE_DELIVERY_THRESHOLD, PRODUCTS } from "./data/products";
 import { formatIDR } from "./utils/format";
 import { fetchMidtransOrderStatus, mapMidtransTransactionStatus } from "./services/midtrans";
 import { Header } from "./components/Header";
-import { ProductArtwork } from "./components/ProductArtwork";
+import { ProductImage } from "./components/ProductImage";
 import { ProductDetailModal } from "./components/ProductDetailModal";
 import { CartDrawer } from "./components/CartDrawer";
 import { CheckoutModal } from "./components/CheckoutModal";
@@ -180,7 +180,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
       <Header
         search={search}
         onSearchChange={setSearch}
@@ -191,17 +191,17 @@ export const App: React.FC = () => {
         onOpenOrders={() => setOrdersOpen(true)}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-4">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-3 pt-3.5 sm:px-4 sm:pt-4">
         {returnBanner && (
           <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-[#047857]">
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
-              <span>{returnBanner}</span>
+              <span className="break-words">{returnBanner}</span>
             </div>
             <button
               type="button"
               onClick={() => setReturnBanner(null)}
-              className="text-xs font-bold underline"
+              className="shrink-0 text-xs font-bold underline"
             >
               Tutup
             </button>
@@ -209,35 +209,35 @@ export const App: React.FC = () => {
         )}
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-gray-200/80 p-1 md:col-span-5">
+          <div className="grid min-w-0 grid-cols-2 gap-1.5 rounded-xl bg-gray-200/80 p-1 md:col-span-5">
             <button
               type="button"
               onClick={() => setFulfillment("delivery")}
-              className={`flex h-10 items-center justify-center gap-2 rounded-lg text-xs font-bold transition ${
+              className={`flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold transition ${
                 fulfillment === "delivery"
                   ? "bg-white text-[#047857] shadow-xs"
                   : "text-gray-600 hover:text-gray-900"
               }`}
             >
-              <Truck className="h-4 w-4" />
-              <span>Antar ke Alamat</span>
+              <Truck className="h-4 w-4 shrink-0" />
+              <span className="truncate">Antar ke Alamat</span>
             </button>
             <button
               type="button"
               onClick={() => setFulfillment("pickup")}
-              className={`flex h-10 items-center justify-center gap-2 rounded-lg text-xs font-bold transition ${
+              className={`flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold transition ${
                 fulfillment === "pickup"
                   ? "bg-white text-[#047857] shadow-xs"
                   : "text-gray-600 hover:text-gray-900"
               }`}
             >
-              <Store className="h-4 w-4" />
-              <span>Ambil di Toko</span>
+              <Store className="h-4 w-4 shrink-0" />
+              <span className="truncate">Ambil di Toko</span>
             </button>
           </div>
 
-          <div className="flex items-center justify-between gap-3 rounded-xl bg-gradient-to-r from-[#065f46] to-[#047857] px-4 py-2.5 text-white md:col-span-7">
-            <div>
+          <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl bg-gradient-to-r from-[#065f46] to-[#047857] px-3.5 py-2.5 text-white sm:px-4 md:col-span-7">
+            <div className="min-w-0 flex-1">
               <div className="text-xs font-bold sm:text-sm">Belanja Harian Diantar Cepat</div>
               <div className="text-[11px] text-emerald-100">
                 Gratis Ongkir Kurir Toko min. belanja {formatIDR(FREE_DELIVERY_THRESHOLD)}
@@ -249,8 +249,8 @@ export const App: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex gap-1.5 overflow-x-auto pb-1">
+        <div className="mt-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="no-scrollbar flex w-full min-w-0 gap-1.5 overflow-x-auto pb-1 sm:w-auto sm:flex-1">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.slug}
@@ -267,7 +267,7 @@ export const App: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center justify-between gap-2 sm:justify-end">
+          <div className="flex shrink-0 items-center justify-between gap-2 sm:justify-end">
             <span className="text-xs text-gray-500">{filteredProducts.length} produk</span>
             <select
               value={sortBy}
@@ -301,29 +301,29 @@ export const App: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
             {filteredProducts.map((product) => {
               const qty = cartQtyMap.get(product.id) || 0;
               return (
                 <div
                   key={product.id}
-                  className="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-3 transition hover:border-emerald-300 hover:shadow-xs"
+                  className="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-gray-200 bg-white p-2.5 transition hover:border-emerald-300 hover:shadow-xs sm:p-3"
                 >
                   <button
                     type="button"
                     onClick={() => setSelectedProduct(product)}
-                    className="text-left"
+                    className="min-w-0 text-left"
                   >
-                    <div className="flex h-28 items-center justify-center rounded-lg bg-slate-50">
-                      <ProductArtwork spec={product.artwork} size={78} />
+                    <div className="flex h-32 w-full items-center justify-center overflow-hidden rounded-lg border border-gray-100 bg-white p-2 sm:h-36">
+                      <ProductImage src={product.image} alt={product.name} />
                     </div>
-                    <div className="mt-2.5 text-[11px] font-semibold text-gray-400">
+                    <div className="mt-2 truncate text-[11px] font-semibold text-gray-400">
                       {product.categoryLabel}
                     </div>
                     <h2 className="mt-0.5 line-clamp-2 min-h-8 text-xs font-bold text-gray-900 sm:text-sm">
                       {product.name}
                     </h2>
-                    <div className="mt-1.5 flex items-baseline gap-1">
+                    <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1">
                       <span className="text-sm font-extrabold text-[#047857] sm:text-base">
                         {formatIDR(product.price)}
                       </span>

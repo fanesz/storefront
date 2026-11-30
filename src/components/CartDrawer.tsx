@@ -3,7 +3,7 @@ import { Info, Minus, Plus, ShoppingBag, Store, Trash2, Truck, X } from "lucide-
 import type { CartItem, FulfillmentMode } from "../types";
 import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, STORE_INFO } from "../data/products";
 import { formatIDR } from "../utils/format";
-import { ProductArtwork } from "./ProductArtwork";
+import { ProductImage } from "./ProductImage";
 
 interface CartDrawerProps {
   open: boolean;
@@ -153,8 +153,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                 {items.map(({ product, quantity }) => (
                   <div key={product.id} className="flex items-center gap-3 py-3">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50">
-                      <ProductArtwork spec={product.artwork} size={46} />
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-white p-1">
+                      <ProductImage src={product.image} alt={product.name} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-xs font-bold text-gray-900">{product.name}</div>

@@ -3,7 +3,7 @@ import { Minus, Plus, Store, Truck, X } from "lucide-react";
 import type { Product } from "../types";
 import { STORE_INFO } from "../data/products";
 import { formatIDR } from "../utils/format";
-import { ProductArtwork } from "./ProductArtwork";
+import { ProductImage } from "./ProductImage";
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -44,12 +44,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto p-4">
-          <div className="relative flex h-52 items-center justify-center rounded-xl border border-gray-200 bg-gradient-to-b from-white to-emerald-50/70">
-            <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-xs font-bold text-[#047857]">
+          <div className="relative flex h-60 w-full items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-4">
+            <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-white/95 px-2.5 py-1 text-xs font-bold text-[#047857] shadow-2xs">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               Stok Tersedia
             </span>
-            <ProductArtwork spec={product.artwork} size={140} />
+            <ProductImage src={product.image} alt={product.name} eager />
           </div>
 
           <div>
@@ -110,8 +110,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 border-t border-gray-200 bg-white p-4">
-          <div className="flex h-11 items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-1.5">
+        <div className="flex min-w-0 items-center gap-2.5 border-t border-gray-200 bg-white p-3.5 sm:gap-3 sm:p-4">
+          <div className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-gray-200 bg-gray-50 px-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -137,7 +137,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               onAddQty(product, qty);
               onClose();
             }}
-            className="h-11 flex-1 rounded-xl bg-[#047857] px-4 text-sm font-bold text-white transition hover:bg-[#065f46]"
+            className="h-11 min-w-0 flex-1 truncate rounded-xl bg-[#047857] px-3 text-xs font-bold text-white transition hover:bg-[#065f46] sm:px-4 sm:text-sm"
           >
             Tambah ke Keranjang · {formatIDR(product.price * qty)}
           </button>

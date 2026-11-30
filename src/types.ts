@@ -1,22 +1,10 @@
 export type CategorySlug =
   | "all"
-  | "sembako"
   | "bumbu"
+  | "sembako"
   | "minuman"
   | "snack"
-  | "perawatan"
-  | "kebersihan";
-
-export type PackagingShape = "sack" | "pouch" | "bottle" | "box" | "pack" | "tin";
-
-export interface ProductArtworkSpec {
-  shape: PackagingShape;
-  primary: string;
-  secondary: string;
-  accent: string;
-  badgeText: string;
-  subText: string;
-}
+  | "perawatan";
 
 export interface Product {
   id: string;
@@ -28,7 +16,7 @@ export interface Product {
   price: number;
   featured?: boolean;
   description: string;
-  artwork: ProductArtworkSpec;
+  image: string;
 }
 
 export type FulfillmentMode = "delivery" | "pickup";

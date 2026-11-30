@@ -43,7 +43,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ topic, onSelectTopic, on
           </button>
         </div>
 
-        <div className="flex gap-1.5 overflow-x-auto border-b border-gray-200 bg-gray-50 px-4 py-2.5">
+        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-gray-200 bg-gray-50 px-4 py-2.5">
           {TOPICS.map((item) => (
             <button
               key={item.key}

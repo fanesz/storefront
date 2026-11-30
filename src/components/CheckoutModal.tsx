@@ -305,18 +305,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 via Midtrans
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 text-[11px]">
-              <div className="flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-2 font-semibold text-gray-800">
+            <div className="grid grid-cols-3 gap-1.5 text-[11px] sm:gap-2">
+              <div className="flex min-w-0 items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-2 py-2 font-semibold text-gray-800">
                 <QrCode className="h-4 w-4 shrink-0 text-[#047857]" />
-                <span>QRIS</span>
+                <span className="truncate">QRIS</span>
               </div>
-              <div className="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 p-2 font-semibold text-gray-800">
+              <div className="flex min-w-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2 py-2 font-semibold text-gray-800">
                 <Wallet className="h-4 w-4 shrink-0 text-[#047857]" />
-                <span>E-Wallet</span>
+                <span className="truncate">E-Wallet</span>
               </div>
-              <div className="flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 p-2 font-semibold text-gray-800">
+              <div className="flex min-w-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2 py-2 font-semibold text-gray-800">
                 <Building2 className="h-4 w-4 shrink-0 text-[#047857]" />
-                <span>Virtual Acc</span>
+                <span className="truncate">Virtual Acc</span>
               </div>
             </div>
             <p className="mt-2 text-[11px] text-gray-500">
@@ -353,15 +353,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         </div>
 
         <div className="border-t border-gray-200 bg-white px-4 py-3">
-          <div className="flex items-center justify-between gap-3">
-            <div>
+          <div className="flex min-w-0 items-center justify-between gap-3">
+            <div className="min-w-0 shrink-0">
               <div className="text-[11px] font-semibold text-gray-500">Total Pembayaran</div>
-              <div className="text-lg font-extrabold text-gray-900">{formatIDR(grossAmount)}</div>
+              <div className="text-base font-extrabold text-gray-900 sm:text-lg">
+                {formatIDR(grossAmount)}
+              </div>
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-11 min-w-44 items-center justify-center gap-2 rounded-xl bg-[#047857] px-5 text-sm font-bold text-white transition hover:bg-[#065f46] disabled:opacity-60"
+              className="inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-[#047857] px-4 text-sm font-bold text-white transition hover:bg-[#065f46] disabled:opacity-60 sm:min-w-44 sm:flex-none sm:px-5"
             >
               {submitting ? (
                 <>
